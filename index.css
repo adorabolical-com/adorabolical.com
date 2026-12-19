@@ -1,0 +1,83 @@
+@property --a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+header,
+nav,
+main {
+  margin-block-end: 1rem;
+}
+
+header,
+footer {
+  text-align: center;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+main,
+.titles {
+  text-align: left;
+}
+
+ul {
+  list-style: none;
+}
+
+a > :is(span, img) {
+  display: inline-block;
+  margin-inline-end: 0.5em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(Canvas, Canvas) padding-box,
+    conic-gradient(from var(--a), #f55, #ff5, #5f5, #5ff, #55f, #f5f, #f55) border-box;
+  animation: spin 60s linear infinite;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo {
+  width: 4rem;
+  height: 4rem;
+  margin-inline-start: -4rem;
+}
+
+@keyframes spin {
+  to {
+    --a: 360deg;
+  }
+}
